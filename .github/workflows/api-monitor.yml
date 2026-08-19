@@ -1,0 +1,54 @@
+name: API Monitor - Login Check
+
+on:
+  schedule:
+    # Runs every 15 minutes
+    - cron: '*/2 * * * *'
+  workflow_dispatch: # Allows manual triggering from the Actions tab
+
+jobs:
+  call-api:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Call Login API
+        id: api_call
+        run: |
+          HTTP_STATUS=$(curl -s -o response.json -w "%{http_code}" -X 'POST' \
+            'https://docappointmentbooking.in/auth/login' \
+            -H 'accept: application/json' \
+            -H 'Content-Type: application/json' \
+            -d '{
+              "password": "pat@123#",
+              "mobileNumber": "1111111111"
+            }')
+          echo "HTTP Status: $HTTP_STATUS"
+          echo "----- Response Body -----"
+          cat response.json
+          echo ""
+          echo "status=$HTTP_STATUS" >> "$GITHUB_OUTPUT"
+
+      - name: Send Email on 200 Success
+        if: steps.api_call.outputs.status == '200'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.SMTP_SERVER }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          username: ${{ secrets.FROM_EMAIL }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: "✅ API Success: /auth/login returned 200"
+          to: ${{ secrets.ALERT_EMAIL }}
+          from: ${{ secrets.FROM_EMAIL }}
+          body: |
+            The scheduled API call succeeded.
+
+            Endpoint: https://docappointmentbooking.in/auth/login
+            HTTP Status: 200
+            Time (UTC): ${{ github.run_id }}
+
+            Response body is attached below (see workflow logs for full details).
+
+      - name: Log Non-200 Status
+        if: steps.api_call.outputs.status != '200'
+        run: |
+          echo "⚠️ API returned status ${{ steps.api_call.outputs.status }} (expected 200). No email sent."

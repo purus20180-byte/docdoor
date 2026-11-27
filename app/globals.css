@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─────────────────────────────────────────────────────────────
+   Brand tokens
+   Deep green #1B5E3F → teal-green #2E9E6E, warm amber accent.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --brand-900: #0d2f20;
+  --brand-800: #123f2b;
+  --brand-700: #1b5e3f;
+  --brand-600: #247a52;
+  --brand-500: #2e9e6e;
+  --brand-400: #4fb98a;
+  --brand-300: #8ed6b4;
+  --brand-200: #c6ebd9;
+  --brand-100: #e3f6ec;
+  --brand-50: #f2fbf6;
+
+  --amber-600: #b9761a;
+  --amber-500: #e09b2d;
+  --amber-400: #f0b455;
+  --amber-100: #fdf1dc;
+
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f4fbf7;
+  --foreground: #0f2119;
+  --muted-foreground: #4d6357;
+  --border: #dcece3;
+  --ring: #2e9e6e;
+
+  --radius: 1rem;
+}
+
+.dark {
+  --background: #08130e;
+  --surface: #0e1f17;
+  --surface-muted: #0b1a13;
+  --foreground: #eaf5ef;
+  --muted-foreground: #a3bcae;
+  --border: #1e3a2c;
+  --ring: #4fb98a;
+
+  --brand-50: #0b1a13;
+  --brand-100: #10261b;
+  --brand-200: #17392a;
+  --brand-300: #2b6b4c;
+  --brand-400: #4fb98a;
+  --brand-500: #5ccb98;
+  --brand-600: #7ad9ae;
+  --brand-700: #a5e8c8;
+  --brand-800: #cdf3e1;
+  --brand-900: #eafaf2;
+
+  --amber-100: #2a1f0c;
+  --amber-400: #f0b455;
+  --amber-500: #f5c473;
+  --amber-600: #ffd79a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+
+  --color-amber-100: var(--amber-100);
+  --color-amber-400: var(--amber-400);
+  --color-amber-500: var(--amber-500);
+  --color-amber-600: var(--amber-600);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+  --radius-2xl: calc(var(--radius) + 0.75rem);
+
+  --shadow-soft: 0 1px 2px rgba(15, 33, 25, 0.04),
+    0 8px 24px -12px rgba(15, 33, 25, 0.12);
+  --shadow-lift: 0 2px 4px rgba(15, 33, 25, 0.05),
+    0 18px 40px -18px rgba(15, 33, 25, 0.22);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* keeps anchored sections clear of the sticky navbar */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--brand-200);
+    color: var(--brand-900);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      var(--brand-700) 0%,
+      var(--brand-500) 55%,
+      var(--brand-400) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .surface-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .grid-backdrop {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in oklab, var(--brand-500) 22%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 22px 22px;
+  }
+}
+
+/* ── Scroll reveal (subtle, GPU-friendly, opt-out aware) ───────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Marquee for the highlights strip ─────────────────────────── */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

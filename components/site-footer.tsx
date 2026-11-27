@@ -1,8 +1,8 @@
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 
 import { BrandMark } from "@/components/brand-mark";
 import { PlayStoreButton } from "@/components/play-store-button";
-import { footerLinks, site, whatsappHref } from "@/lib/site";
+import { footerLinks, legalLinks, site, whatsappHref } from "@/lib/site";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -38,16 +38,7 @@ export function SiteFooter() {
                   className="inline-flex items-center gap-2 transition-colors hover:text-brand-700 dark:hover:text-brand-600"
                 >
                   <MessageCircle aria-hidden="true" className="size-4 text-brand-500" />
-                  WhatsApp {site.whatsapp}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`tel:${site.phone}`}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-brand-700 dark:hover:text-brand-600"
-                >
-                  <Phone aria-hidden="true" className="size-4 text-brand-500" />
-                  {site.phone}
+                  WhatsApp {site.whatsappDisplay}
                 </a>
               </li>
               <li>
@@ -81,22 +72,16 @@ export function SiteFooter() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="/privacy"
-                  className="text-[0.8125rem] text-muted-foreground transition-colors hover:text-brand-700 dark:hover:text-brand-600"
-                >
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/terms"
-                  className="text-[0.8125rem] text-muted-foreground transition-colors hover:text-brand-700 dark:hover:text-brand-600"
-                >
-                  Terms of Use
-                </a>
-              </li>
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-[0.8125rem] text-muted-foreground transition-colors hover:text-brand-700 dark:hover:text-brand-600"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
 

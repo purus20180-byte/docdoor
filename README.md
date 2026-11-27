@@ -15,32 +15,52 @@ npm start        # serve the production build
 
 ## Deploy to Vercel
 
-1. Push this repository to GitHub.
-2. In Vercel, **Add New → Project** and import the repo.
-3. Framework preset is detected as **Next.js**. No environment variables are required.
-4. Add the custom domain `divyatechsolutions.in` under **Settings → Domains**.
+See **[`DEPLOY.md`](DEPLOY.md)** for the full walkthrough, including the GitHub
+authentication issue that currently blocks `git push`.
 
-`vercel.json` already sets the framework, build command and a few security headers.
+Short version: push to `main`, import the repo at <https://vercel.com/new>, accept the
+auto-detected Next.js settings, deploy, then add the custom domain in
+**Settings → Domains**.
 
-## Fill in the placeholders
+## Contact details and links
 
-Every value you need to replace is wrapped in double curly braces. Search the project for
-`{{` to find them all. They live in one place — [`lib/site.ts`](lib/site.ts) — except the
-legal pages.
+All live values are in [`lib/site.ts`](lib/site.ts):
+
+| Field | Value |
+| --- | --- |
+| Email | `support.docdoor@gmail.com` |
+| WhatsApp | `+91 80118 61495` (`wa.me/918011861495`) |
+| DocDoor on Play Store | `com.app.docdoor` |
+| Focus on Play Store | `{{FOCUS_PLAYSTORE_URL}}` — still a placeholder |
+
+There is **no phone number** on the site. WhatsApp is the primary contact channel, with
+email as the alternative.
+
+## Remaining placeholders
+
+Only one is left in the marketing copy:
 
 | Placeholder | Where | What to put |
 | --- | --- | --- |
-| `{{DOCDOOR_PLAYSTORE_URL}}` | `lib/site.ts` | Play Store listing URL for DocDoor |
 | `{{FOCUS_PLAYSTORE_URL}}` | `lib/site.ts` | Play Store listing URL for Focus |
-| `{{WHATSAPP_NUMBER}}` | `lib/site.ts` | WhatsApp number, digits only with country code (e.g. `919876543210`) |
-| `{{EMAIL}}` | `lib/site.ts` | Contact email address |
-| `{{PHONE}}` | `lib/site.ts` | Contact phone number |
-| `{{LAST_UPDATED_DATE}}` | `app/privacy/page.tsx`, `app/terms/page.tsx` | Date the legal pages were last reviewed |
+| `{{LAST_UPDATED_DATE}}` | `app/terms/page.tsx` | Date the Terms page was last reviewed |
 
 ```bash
 # list every remaining placeholder
 grep -rn "{{" --include="*.ts" --include="*.tsx" .
 ```
+
+## Pages
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Landing page — hero, problem/solution, DocDoor tabs, timeline, highlights, Focus, services, why-us, contact |
+| `/privacy` | DocDoor privacy policy (transcribed from the published policy) |
+| `/privacy/focus` | Focus privacy policy (transcribed from the published policy) |
+| `/delete-account` | DocDoor account deletion guide |
+| `/terms` | Terms of Use |
+| `/opengraph-image` | Generated 1200×630 social card |
+| `/sitemap.xml`, `/robots.txt` | SEO |
 
 ## Structure
 
@@ -49,17 +69,20 @@ app/
   layout.tsx          # fonts, metadata, theme provider, JSON-LD
   page.tsx            # the landing page (section order)
   globals.css         # brand tokens, dark mode, reveal + marquee animations
-  opengraph-image.tsx # generated 1200×630 social card
+  opengraph-image.tsx # generated social card
   icon.svg            # favicon
   sitemap.ts, robots.ts
-  privacy/page.tsx    # Privacy Policy
-  terms/page.tsx      # Terms of Use
+  privacy/page.tsx        # DocDoor privacy policy
+  privacy/focus/page.tsx  # Focus privacy policy
+  delete-account/page.tsx # account deletion guide
+  terms/page.tsx          # Terms of Use
 components/
   ui/                 # shadcn/ui primitives (button, card, tabs, input, select, …)
   sections/           # one file per page section
+  legal-page.tsx      # shared shell for all legal pages
   site-header.tsx, site-footer.tsx, theme-toggle.tsx, reveal.tsx, phone-mockup.tsx
 lib/
-  site.ts             # all copy-level config + placeholders
+  site.ts             # all copy-level config, contact details, legal links
   utils.ts            # cn() helper
 ```
 
@@ -72,10 +95,12 @@ lib/
   lost. To use a real endpoint, replace the `handleSubmit` body in
   [`components/sections/contact.tsx`](components/sections/contact.tsx) with a `fetch()` to your
   API route, Formspree, or similar.
+- **Legal pages** are transcribed from the policies you published on GitHub. If you change the
+  source policies, update the corresponding page here too — otherwise the two will drift.
 - **Dark mode** follows the system preference by default and can be toggled in the header.
 - **Accessibility**: skip link, visible focus rings, labelled form fields, `aria-live` status
   messages, alt text on every illustration, and `prefers-reduced-motion` support.
 - **Performance**: no animation libraries, no icon font, one variable font, CSS-only phone
   mockups (no image payload), and scroll reveals that disconnect after firing once.
-- `index.html` and `CNAME` are leftovers from the previous static site. They are not used by
-  Next.js and can be deleted once the new site is live.
+- `legacy/` holds the previous static site (`index.html`, `CNAME`, `ic_launcher.png`). It is
+  not used by Next.js and can be deleted once the new site is live.

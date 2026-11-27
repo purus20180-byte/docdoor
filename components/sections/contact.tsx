@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { CheckCircle2, Loader2, Mail, MapPin, MessageCircle, Send } from "lucide-react";
 
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
@@ -227,26 +227,9 @@ export function Contact() {
                     Chat on WhatsApp
                   </span>
                   <span className="mt-0.5 block text-[0.8125rem] text-white/75">
-                    {site.whatsapp}
+                    {site.whatsappDisplay}
                   </span>
-                </span>
-              </a>
-
-              <a
-                href={`tel:${site.phone}`}
-                className="flex items-start gap-3.5 rounded-2xl border border-border bg-surface p-5 shadow-soft transition-colors hover:border-brand-300"
-              >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-700 dark:bg-brand-200 dark:text-brand-800">
-                  <Phone aria-hidden="true" className="size-5" />
-                </span>
-                <span>
-                  <span className="block text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                    Call us
-                  </span>
-                  <span className="mt-0.5 block text-[0.9375rem] font-bold text-foreground">
-                    {site.phone}
-                  </span>
-                  <span className="mt-0.5 block text-[0.8125rem] text-muted-foreground">
+                  <span className="mt-0.5 block text-[0.75rem] text-white/60">
                     Mon–Sat, 10 AM – 7 PM IST
                   </span>
                 </span>

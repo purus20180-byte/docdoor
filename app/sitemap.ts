@@ -16,6 +16,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${site.url}/privacy`,
       lastModified,
       changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${site.url}/privacy/focus`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${site.url}/delete-account`,
+      lastModified,
+      changeFrequency: "yearly",
       priority: 0.3,
     },
     {

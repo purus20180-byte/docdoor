@@ -14,14 +14,16 @@ export const site = {
   description:
     "Divya Tech Solutions brings AI solutions and business workflow automation to clinics, shops and growing businesses across Tier 2 and Tier 3 India — at prices that make sense. Makers of DocDoor, the free doctor appointment app.",
 
-  // ── Contact placeholders ────────────────────────────────────────────────
-  email: "{{EMAIL}}",
-  phone: "{{PHONE}}",
-  /** Include the country code, digits only, e.g. 919876543210 */
-  whatsapp: "{{WHATSAPP_NUMBER}}",
+  // ── Contact ─────────────────────────────────────────────────────────────
+  email: "support.docdoor@gmail.com",
+  /** Digits only, with country code — used to build the wa.me link. */
+  whatsapp: "918011861495",
+  /** Human-readable form shown on the page. */
+  whatsappDisplay: "+91 80118 61495",
 
-  // ── App store placeholders ──────────────────────────────────────────────
-  docdoorPlayStoreUrl: "{{DOCDOOR_PLAYSTORE_URL}}",
+  // ── App store links ─────────────────────────────────────────────────────
+  docdoorPlayStoreUrl:
+    "https://play.google.com/store/apps/details?id=com.app.docdoor&pli=1",
   focusPlayStoreUrl: "{{FOCUS_PLAYSTORE_URL}}",
 
   // ── Company details (from the DocDoor onboarding guide) ─────────────────
@@ -30,7 +32,6 @@ export const site = {
 } as const;
 
 export const mailtoHref = `mailto:${site.email}`;
-export const telHref = `tel:${site.phone}`;
 export const whatsappHref = `https://wa.me/${site.whatsapp}`;
 
 export const navLinks = [
@@ -47,4 +48,11 @@ export const footerLinks = [
   { label: "Services", href: "#services" },
   { label: "Why us", href: "#about" },
   { label: "Contact", href: "#contact" },
+] as const;
+
+export const legalLinks = [
+  { label: "DocDoor Privacy Policy", href: "/privacy" },
+  { label: "Focus Privacy Policy", href: "/privacy/focus" },
+  { label: "Delete your account", href: "/delete-account" },
+  { label: "Terms of Use", href: "/terms" },
 ] as const;

@@ -13,10 +13,12 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <LegalPage
+      currentPath="/terms"
       eyebrow="Legal"
       title="Terms of Use"
       updated="Last updated: {{LAST_UPDATED_DATE}}"
-      intro="These terms apply to this website and to the DocDoor and Focus apps. By using them, you agree to what's written below. If something isn't clear, ask us before you rely on it."
+      intro="These terms apply to this website and to the DocDoor and Focus apps. By using them, you agree to what is written below. If something is not clear, ask us before you rely on it."
+      contactEmail={site.email}
       sections={[
         {
           heading: "About these terms",
@@ -41,20 +43,30 @@ export default function TermsPage() {
         },
         {
           heading: "Your responsibilities",
-          body: [
-            "Give accurate information — correct name, working mobile number and a real reason for the visit.",
-            "Attend the appointments you book, or cancel in the app so the slot can go to someone else.",
-            "Do not book on someone else's behalf without their permission.",
-            "Do not use the service to send spam, scrape data, or attempt to break security.",
+          groups: [
+            {
+              label: "As a user",
+              items: [
+                "Give accurate information — correct name, working mobile number and a real reason for the visit.",
+                "Attend the appointments you book, or cancel in the app so the slot can go to someone else.",
+                "Do not book on someone else's behalf without their permission.",
+                "Do not use the service to send spam, scrape data, or attempt to break security.",
+              ],
+            },
           ],
         },
         {
           heading: "Clinic responsibilities",
-          body: [
-            "Keep clinic details, fees and availability up to date.",
-            "Honour confirmed appointments, and cancel a day in the app as early as possible so patients are notified before they travel.",
-            "Collect fees in person and issue receipts as required by law.",
-            "Handle patient information in line with applicable Indian law, including the Digital Personal Data Protection Act, 2023.",
+          groups: [
+            {
+              label: "As a clinic or hospital",
+              items: [
+                "Keep clinic details, fees and availability up to date.",
+                "Honour confirmed appointments, and cancel a day in the app as early as possible so patients are notified before they travel.",
+                "Collect fees in person and issue receipts as required by law.",
+                "Handle patient information in line with applicable Indian law, including the Digital Personal Data Protection Act, 2023.",
+              ],
+            },
           ],
         },
         {
@@ -98,11 +110,10 @@ export default function TermsPage() {
           ],
         },
         {
-          heading: "Contact",
+          heading: "Company details",
           body: [
-            "Email: {{EMAIL}}",
-            "Phone: {{PHONE}}",
-            "GSTIN: " + site.gstin,
+            `Registered office: ${site.address}.`,
+            `GSTIN: ${site.gstin}.`,
           ],
         },
       ]}
